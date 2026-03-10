@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import GlassCard from "./GlassCard";
 import { Mail, Send, MapPin } from "lucide-react";
 import { useState } from "react";
 
@@ -30,146 +29,129 @@ export default function Contact() {
                 setTimeout(() => setStatus("idle"), 5000);
             } else {
                 setStatus("error");
+                setTimeout(() => setStatus("idle"), 3000);
             }
-        } catch (error) {
+        } catch {
             setStatus("error");
+            setTimeout(() => setStatus("idle"), 3000);
         }
     };
 
     return (
-        <section id="contact" className="min-h-screen flex items-center py-16 md:py-24 bg-slate-50/50 dark:bg-black relative overflow-hidden">
-            {/* Background Orbs */}
-            <div className="absolute top-1/4 -right-20 w-96 h-96 bg-emerald-500/8 dark:bg-emerald-500/2 rounded-full blur-[128px] animate-pulse" />
-            <div className="absolute bottom-1/4 -left-20 w-96 h-96 bg-blue-500/8 dark:bg-blue-500/2 rounded-full blur-[128px] animate-pulse" />
-
-            <div className="container mx-auto px-6 relative z-10">
-                <div className="flex flex-col items-center mb-10 md:mb-12">
+        <section id="contact" className="py-24 relative overflow-hidden">
+            <div className="container mx-auto px-6">
+                <div className="flex flex-col mb-12">
+                    <motion.span
+                        initial={{ opacity: 0 }}
+                        whileInView={{ opacity: 1 }}
+                        className="text-blue-500 font-medium tracking-wide text-xs mb-3 block"
+                    >
+                        Contact
+                    </motion.span>
                     <motion.h2
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        className="text-3xl md:text-5xl font-bold mb-4 font-display text-slate-900 dark:text-white text-center"
+                        className="text-3xl md:text-5xl font-bold tracking-tight"
                     >
-                        Let's <span className="bg-linear-to-r from-emerald-600 to-blue-600 bg-clip-text text-transparent">Connect</span>
+                        Let's <span className="gradient-text">Connect.</span>
                     </motion.h2>
-                    <div className="w-20 h-1.5 bg-linear-to-r from-emerald-600 to-blue-600 rounded-full" />
                 </div>
 
-                <div className="grid lg:grid-cols-2 gap-12 md:gap-16 max-w-6xl mx-auto items-center">
+                <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-12 max-w-5xl mx-auto">
                     <motion.div
                         initial={{ opacity: 0, x: -30 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
-                        transition={{ duration: 0.8 }}
                     >
-                        <h3 className="text-2xl md:text-4xl font-bold mb-6 md:mb-8 leading-tight text-center md:text-left">
-                            Ready to bring your <br className="hidden md:block" />
-                            <span className="text-blue-600 dark:text-blue-400">vision to life?</span>
+                        <h3 className="text-2xl font-bold mb-6">
+                            Ready whenever <span className="text-blue-500">you are.</span>
                         </h3>
-                        <p className="text-base md:text-lg text-slate-600 dark:text-slate-400 mb-10 md:mb-12 font-sans leading-relaxed text-center md:text-left">
-                            Whether you have a specific project in mind or just want to chat about
-                            the latest tech, I'm just a message away.
+                        <p className="text-lg text-slate-500 dark:text-slate-400 mb-12 leading-relaxed">
+                            Have a project in mind? Let's connect and make it happen. My inbox is always open.
                         </p>
 
-                        <div className="space-y-6 md:space-y-8 max-w-lg mx-auto md:mx-0">
+                        <div className="space-y-6">
                             {[
-                                { icon: <Mail className="w-5 h-5 md:w-6 md:h-6" />, label: "Email Me", value: "jeevanantham1035@gmail.com", color: "text-emerald-500", bg: "bg-emerald-500/10" },
-                                { icon: <MapPin className="w-5 h-5 md:w-6 md:h-6" />, label: "Location", value: "Salem, Tamilnadu", color: "text-blue-500", bg: "bg-blue-500/10" }
+                                { icon: <Mail className="w-5 h-5" />, label: "Email", value: "jeevanantham1035@gmail.com", color: "text-blue-500" },
+                                { icon: <MapPin className="w-5 h-5" />, label: "Location", value: "Tamil Nadu, India", color: "text-sky-500" }
                             ].map((item, i) => (
-                                <motion.div
-                                    key={i}
-                                    whileHover={{ x: 10 }}
-                                    className="flex items-center gap-4 md:gap-6 group cursor-pointer"
-                                >
-                                    <div className={`w-12 h-12 md:w-14 md:h-14 ${item.bg} rounded-2xl flex items-center justify-center ${item.color} group-hover:scale-110 transition-all border border-white/10 shadow-lg shrink-0`}>
+                                <div key={i} className="flex items-center gap-6">
+                                    <div className={`w-14 h-14 bg-white dark:bg-slate-800 shadow-sm rounded-xl flex items-center justify-center ${item.color} border border-slate-100 dark:border-slate-700 transition-transform hover:scale-105 duration-300`}>
                                         {item.icon}
                                     </div>
-                                    <div className="min-w-0">
-                                        <div className="text-[10px] md:text-sm font-bold opacity-50 uppercase tracking-widest">{item.label}</div>
-                                        <div className="text-lg md:text-xl font-bold text-slate-900 dark:text-white break-all">{item.value}</div>
+                                    <div>
+                                        <div className="text-xs font-semibold text-slate-400 mb-1">{item.label}</div>
+                                        <div className="text-base font-bold text-slate-700 dark:text-slate-200">{item.value}</div>
                                     </div>
-                                </motion.div>
+                                </div>
                             ))}
                         </div>
                     </motion.div>
 
-                    <GlassCard className="p-6 md:p-12 relative overflow-hidden group/form shadow-2xl! border-white/20">
-                        <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-full -mr-16 -mt-16 blur-3xl group-hover/form:bg-blue-500/20 transition-all duration-700" />
-
-                        <form onSubmit={handleSubmit} className="space-y-6 md:space-y-8 relative z-10">
-                            <div className="grid md:grid-cols-2 gap-6 md:gap-8">
-                                <div className="space-y-2 md:space-y-3">
-                                    <label className="text-xs md:text-sm font-bold text-slate-700 dark:text-slate-300 ml-1">Full Name</label>
+                    <motion.div
+                        initial={{ opacity: 0, scale: 0.95 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        viewport={{ once: true }}
+                        className="premium-card p-8 md:p-10"
+                    >
+                        <form onSubmit={handleSubmit} className="space-y-6">
+                            <div className="grid md:grid-cols-2 gap-6">
+                                <div className="space-y-2">
+                                    <label className="text-xs font-medium text-slate-500 ml-1">Full Name</label>
                                     <input
                                         required
                                         name="name"
-                                        className="w-full glass bg-white/5 dark:bg-black/20 border-slate-200 dark:border-white/10 px-5 md:px-6 py-3.5 md:py-4 rounded-xl md:rounded-2xl outline-none focus:border-blue-500 dark:focus:border-blue-500 transition-all shadow-inner font-medium text-sm md:text-base"
-                                        placeholder="John Doe"
+                                        className="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 py-3 rounded-xl outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-500/20 transition-all text-sm font-normal"
+                                        placeholder="Your name..."
                                     />
                                 </div>
-                                <div className="space-y-2 md:space-y-3">
-                                    <label className="text-xs md:text-sm font-bold text-slate-700 dark:text-slate-300 ml-1">Email Address</label>
+                                <div className="space-y-2">
+                                    <label className="text-xs font-medium text-slate-500 ml-1">Email Address</label>
                                     <input
                                         required
                                         name="email"
                                         type="email"
-                                        className="w-full glass bg-white/5 dark:bg-black/20 border-slate-200 dark:border-white/10 px-5 md:px-6 py-3.5 md:py-4 rounded-xl md:rounded-2xl outline-none focus:border-blue-500 dark:focus:border-blue-500 transition-all shadow-inner font-medium text-sm md:text-base"
-                                        placeholder="john@example.com"
+                                        className="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 py-3 rounded-xl outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-500/20 transition-all text-sm font-normal"
+                                        placeholder="you@email.com"
                                     />
                                 </div>
                             </div>
 
-                            <div className="space-y-2 md:space-y-3">
-                                <label className="text-xs md:text-sm font-bold text-slate-700 dark:text-slate-300 ml-1">Subject</label>
-                                <input
-                                    required
-                                    name="subject"
-                                    className="w-full glass bg-white/5 dark:bg-black/20 border-slate-200 dark:border-white/10 px-5 md:px-6 py-3.5 md:py-4 rounded-xl md:rounded-2xl outline-none focus:border-blue-500 dark:focus:border-blue-500 transition-all shadow-inner font-medium text-sm md:text-base"
-                                    placeholder="Project Collaboration"
-                                />
-                            </div>
-
-                            <div className="space-y-2 md:space-y-3">
-                                <label className="text-xs md:text-sm font-bold text-slate-700 dark:text-slate-300 ml-1">Message</label>
+                            <div className="space-y-2">
+                                <label className="text-xs font-medium text-slate-500 ml-1">Message</label>
                                 <textarea
                                     required
                                     name="message"
-                                    rows={4}
-                                    className="w-full glass bg-white/5 dark:bg-black/20 border-slate-200 dark:border-white/10 px-5 md:px-6 py-4 md:py-5 rounded-xl md:rounded-2xl outline-none focus:border-blue-500 dark:focus:border-blue-500 transition-all shadow-inner resize-none font-medium text-base md:text-lg leading-relaxed"
-                                    placeholder="Write your message here..."
+                                    rows={5}
+                                    className="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 py-3 rounded-xl outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-500/20 transition-all text-sm font-normal resize-none"
+                                    placeholder="Tell me about your project..."
                                 />
                             </div>
 
                             <button
                                 type="submit"
                                 disabled={status === "sending" || status === "sent"}
-                                className={`w-[68%] md:w-full mx-auto py-3.5 md:py-5 text-base md:text-lg font-bold flex items-center justify-center gap-4 rounded-full transition-all duration-500 shadow-xl relative overflow-hidden group/btn ${status === "sent"
-                                    ? "bg-emerald-600 text-white"
+                                className={`w-full py-3.5 text-sm font-medium flex items-center justify-center gap-3 rounded-xl transition-all duration-500 ${status === "sent"
+                                    ? "bg-emerald-500 text-white"
                                     : status === "error"
-                                        ? "bg-rose-600 text-white"
-                                        : "bg-blue-600 hover:bg-blue-700 text-white hover:scale-[1.02] active:scale-[0.98]"
-                                    } dark:disabled:opacity-80`}
+                                        ? "bg-red-500 text-white"
+                                        : "bg-blue-500 text-white hover:bg-blue-600 shadow-sm hover:shadow-md"
+                                    }`}
                             >
                                 {status === "idle" && (
                                     <>
                                         <span>Send Message</span>
-                                        <Send className="w-5 h-5 group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform" />
+                                        <Send className="w-4 h-4" />
                                     </>
                                 )}
-                                {status === "sending" && (
-                                    <div className="flex items-center gap-3">
-                                        <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                                        <span>Sending...</span>
-                                    </div>
-                                )}
-                                {status === "sent" && "Message Sent Successfully!"}
-                                {status === "error" && "Error! Please try again."}
+                                {status === "sending" && "Sending..."}
+                                {status === "sent" && "✓ Message Sent!"}
+                                {status === "error" && "Failed — Try Again"}
                             </button>
                         </form>
-                    </GlassCard>
+                    </motion.div>
                 </div>
             </div>
-
         </section>
     );
 }

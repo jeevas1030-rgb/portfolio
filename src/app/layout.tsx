@@ -1,27 +1,17 @@
 import type { Metadata } from "next";
-import { Inter, Outfit, Poppins } from "next/font/google";
+import { Poppins } from "next/font/google";
 import "./globals.css";
 import ClientLayout from "@/components/ClientLayout";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-});
-
-const outfit = Outfit({
-  subsets: ["latin"],
-  variable: "--font-outfit",
-});
-
 const poppins = Poppins({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-poppins",
 });
 
 export const metadata: Metadata = {
-  title: "Portfolio",
-  description: "Full-Stack Engineer specializing in high-concurrency React applications and scalable Node.js microservices.",
+  title: "Portfolio | Jeevanantham S",
+  description: "Full-Stack Engineer specializing in high-performance web applications and scalable software solutions.",
 };
 
 export default function RootLayout({
@@ -30,8 +20,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${outfit.variable} ${poppins.variable}`}>
-      <body className="font-sans antialiased" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={poppins.variable}>
+      <body className="font-sans antialiased text-slate-700 dark:text-neutral-200" suppressHydrationWarning>
         <ClientLayout>
           {children}
         </ClientLayout>

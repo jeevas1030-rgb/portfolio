@@ -2,24 +2,14 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { Terminal, Send } from "lucide-react";
+import { ArrowRight, Github, Linkedin, Mail } from "lucide-react";
 import ScrollIcon from "./ScrollIcon";
-import { Icon } from "@iconify/react";
 import { useState, useEffect } from "react";
 
 export default function Hero() {
     const [roleIndex, setRoleIndex] = useState(0);
     const [displayText, setDisplayText] = useState("");
     const [isDeleting, setIsDeleting] = useState(false);
-    const [isMobile, setIsMobile] = useState(false);
-
-    useEffect(() => {
-        setIsMobile(window.innerWidth <= 768);
-        const handleResize = () => setIsMobile(window.innerWidth <= 768);
-        window.addEventListener("resize", handleResize);
-        return () => window.removeEventListener("resize", handleResize);
-    }, []);
-
     const roles = ["Software Developer", "Fullstack Developer", "Java Developer"];
     const typingSpeed = isDeleting ? 50 : 100;
 
@@ -44,104 +34,89 @@ export default function Hero() {
     }, [displayText, isDeleting, roleIndex]);
 
     return (
-        <section id="home" className="relative min-h-screen flex items-center pt-20 overflow-hidden">
-            {/* Background Orbs */}
-            <div className="absolute top-1/4 -left-20 w-96 h-96 bg-blue-500/20 rounded-full blur-[128px]" />
-            <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-violet-500/20 rounded-full blur-[128px]" />
+        <section id="home" className="relative min-h-[90vh] flex items-center pt-24 pb-12 overflow-hidden">
+            <div className="mesh-bg">
+                <div className="mesh-blob bg-blue-400/20 top-[-10%] left-[-10%]" />
+                <div className="mesh-blob bg-sky-300/15 bottom-[-10%] right-[-10%]" />
+                <div className="mesh-blob bg-blue-200/10 top-[20%] right-[10%] [animation-delay:2s]" />
+            </div>
 
-            <div className="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center relative z-10">
-                <motion.div
-                    initial={{ opacity: 0, x: -50 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.8, ease: "easeOut" }}
-                    className="md:pl-8 lg:pl-12 text-center md:text-left pt-12 md:pt-0"
-                >
-                    <div className="inline-flex items-center gap-2 px-3 md:px-4 py-1.5 md:py-2 rounded-full glass mb-2 md:mb-6 border-white/20">
-                        <Terminal className="w-3.5 h-3.5 md:w-4 md:h-4 text-blue-500" />
-                        <span className="text-[11px] md:text-sm font-medium">Available for Hiring</span>
-                    </div>
-
-                    <h1 className="text-4xl md:text-7xl font-bold leading-tight mb-6 tracking-tight">
-                        <span className="text-slate-500 dark:text-slate-400 font-medium text-2xl md:text-4xl">Hi, I'm</span> <br />
-                        <span className="font-display bg-linear-to-br from-slate-950 via-blue-950 to-slate-950 dark:from-white dark:via-blue-200 dark:to-slate-300 bg-clip-text text-transparent md:-ml-3.5">
-                            Jeevanantham S
-                        </span>
-                    </h1>
-
-                    <div className="h-10 md:h-12 mb-8 md:mb-10">
-                        <p className="text-xl md:text-3xl font-medium text-slate-700 dark:text-slate-300 font-sans tracking-wide">
-                            {displayText}
-                            <span className="inline-block w-0.5 h-6 md:h-7 bg-blue-600 dark:bg-blue-400 ml-1 animate-pulse" />
-                        </p>
-                    </div>
-
-                    <div className="flex flex-wrap gap-5 justify-center md:justify-start items-center">
-                        <a href="#contact" className="px-6 md:px-8 py-3 md:py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-full shadow-lg shadow-blue-500/30 transition-all hover:scale-105 active:scale-95 flex items-center gap-2 text-[15px] md:text-lg">
-                            Let's Connect <Send className="w-4 h-4 md:w-5 md:h-5" />
-                        </a>
-
-                        <div className="flex items-center gap-4">
-                            <a href="https://github.com/Jeeva1121" target="_blank" rel="noopener noreferrer" className="p-3.5 rounded-full hover:scale-110 transition-all border border-slate-200 dark:border-white/20 shadow-lg bg-white flex items-center justify-center">
-                                <Icon icon="logos:github-icon" width="24" height="24" />
-                            </a>
-                            <a href="https://www.linkedin.com/in/jeevanantham5b2a19324" target="_blank" rel="noopener noreferrer" className="p-3.5 glass rounded-full hover:scale-110 transition-all border-white/20 shadow-xl bg-white/10 dark:bg-white/5 flex items-center justify-center">
-                                <Icon icon="logos:linkedin-icon" width="24" height="24" />
-                            </a>
-                            <a href="mailto:jeevanantham1035@gmail.com" className="p-3.5 glass rounded-full hover:scale-110 transition-all border-white/20 shadow-xl bg-white/10 dark:bg-white/5 flex items-center justify-center">
-                                <Icon icon="logos:google-gmail" width="24" height="24" />
-                            </a>
-                        </div>
-                    </div>
-                </motion.div>
-
-                <motion.div
-                    initial={{ opacity: 0, scale: 0.6 }}
-                    animate={{ opacity: 1, scale: isMobile ? 0.8 : 1 }}
-                    transition={{ duration: 1, ease: "easeOut" }}
-                    className="relative"
-                >
+            <div className="container mx-auto px-6 relative z-10">
+                <div className="max-w-6xl mx-auto grid lg:grid-cols-[1.2fr_0.8fr] gap-12 items-center">
                     <motion.div
-                        initial={{ opacity: 0, x: 20 }}
-                        animate={{
-                            opacity: 1,
-                            x: 0,
-                            y: [0, -20, 0]
-                        }}
-                        transition={{
-                            duration: 0.8,
-                            delay: 0.2,
-                            y: {
-                                duration: 4,
-                                repeat: Infinity,
-                                ease: "easeInOut"
-                            }
-                        }}
-                        className="relative z-10 md:ml-4 lg:ml-8"
+                        initial={{ opacity: 0, y: 30 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
                     >
-                        <div className="relative max-w-[600px] w-full">
-                            <Image
-                                src="/hero-custom-transparent.png"
-                                alt="Senior Full-Stack Engineer"
-                                width={800}
-                                height={800}
-                                priority
-                                className="w-full h-auto object-contain drop-shadow-2xl"
-                            />
+                        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full premium-glass mb-6">
+                            <span className="relative flex h-2 w-2">
+                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                                <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                            </span>
+                            <span className="text-xs font-medium tracking-wide text-slate-500 dark:text-slate-400">Available for Hiring</span>
+                        </div>
+
+                        <h1 className="text-4xl md:text-6xl font-bold leading-tight mb-6 tracking-tight">
+                            <span className="text-slate-500 block text-lg md:text-xl mb-3 font-medium tracking-wide">Hello, I'm</span>
+                            <motion.span
+                                initial={{ opacity: 0, x: -20 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ duration: 0.8, delay: 0.5 }}
+                                className="block font-bold text-slate-800 dark:text-white"
+                            >
+                                Jeevanantham S
+                            </motion.span>
+                        </h1>
+
+                        <div className="h-10 mb-8">
+                            <p className="text-2xl md:text-4xl font-bold text-blue-500 flex items-center gap-3">
+                                {displayText}
+                                <span className="inline-block w-[3px] h-[24px] md:h-[32px] bg-blue-500 animate-pulse" />
+                            </p>
+                        </div>
+
+                        <div className="flex flex-wrap gap-4 items-center">
+                            <a href="#projects" className="btn-premium flex items-center gap-2 text-sm">
+                                View Portfolio <ArrowRight className="w-4 h-4" />
+                            </a>
+
+                            <div className="flex items-center gap-4">
+                                <a href="https://github.com/Jeeva1121" target="_blank" className="text-slate-400 hover:text-blue-500 transition-colors">
+                                    <Github className="w-6 h-6" />
+                                </a>
+                                <a href="https://www.linkedin.com/in/jeevanantham5b2a19324" target="_blank" className="text-slate-400 hover:text-blue-500 transition-colors">
+                                    <Linkedin className="w-6 h-6" />
+                                </a>
+                                <a href="mailto:jeevanantham1035@gmail.com" className="text-slate-400 hover:text-blue-500 transition-colors">
+                                    <Mail className="w-6 h-6" />
+                                </a>
+                            </div>
                         </div>
                     </motion.div>
 
-                    {/* Decorative Elements */}
                     <motion.div
-                        animate={{ scale: [1, 1.1, 1], opacity: [0.3, 0.5, 0.3] }}
-                        transition={{ duration: 4, repeat: Infinity }}
-                        className="absolute -top-10 -right-10 w-40 h-40 bg-blue-500/30 rounded-full blur-3xl -z-10"
-                    />
-                </motion.div>
+                        initial={{ opacity: 0, scale: 0.9 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+                        className="relative hidden lg:block"
+                    >
+                        <div className="relative z-10 rounded-3xl overflow-hidden group">
+                            <div className="absolute inset-0 bg-linear-to-tr from-blue-500/10 to-transparent z-10 pointer-events-none group-hover:opacity-0 transition-opacity" />
+                            <Image
+                                src="/image.png"
+                                alt="Jeevanantham S"
+                                width={800}
+                                height={800}
+                                priority
+                                className="w-full h-auto object-contain drop-shadow-[0_20px_40px_rgba(37,99,235,0.15)] transition-transform duration-700 group-hover:scale-105"
+                            />
+                        </div>
+                    </motion.div>
+                </div>
             </div>
 
-            {/* Scroll Down Indicator */}
-            <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20">
-                <ScrollIcon href="#about" label="Scroll to About" />
+            <div className="absolute bottom-6 left-1/2 -translate-x-1/2">
+                <ScrollIcon href="#about" label="About" />
             </div>
         </section>
     );
